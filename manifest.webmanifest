@@ -1,0 +1,9 @@
+{
+  "name": "LIPPXX Precision",
+  "short_name": "LIPPXX",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0e16",
+  "theme_color": "#10131d",
+  "description": "Painel para salvar e comparar perfis pessoais X/Y."
+}

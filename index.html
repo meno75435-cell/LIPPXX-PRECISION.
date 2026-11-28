@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131d">
+<meta name="description" content="LIPPXX Precision: perfis pessoais X/Y para consulta e teste.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>LIPPXX Precision</title>
+<style>
+:root{color-scheme:dark;--bg:#0b0e16;--panel:#151a27;--line:#283247;--muted:#9aa6bd;--accent:#8b7cff;--cyan:#50d6d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#28254c 0,transparent 48%),var(--bg);color:#f4f6ff;font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(680px,100%);margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:900;letter-spacing:.16em;font-size:14px;color:#c8c1ff;user-select:none;touch-action:manipulation}.tag{border:1px solid #3b4560;border-radius:99px;padding:6px 10px;color:var(--cyan);font-size:11px;letter-spacing:.08em}
+h1{font-size:clamp(30px,8vw,48px);line-height:1;margin:22px 0 8px;letter-spacing:-.05em}.sub{color:var(--muted);margin:0 0 22px}
+.panel{background:linear-gradient(145deg,#191f30,#111622);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 14px 40px #0005}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.axis{margin:18px 0}.axis label{font-weight:750}.value{font-size:28px;font-weight:850;color:var(--cyan);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);margin:14px 0 4px}
+small,.hint{color:var(--muted);font-size:12px;line-height:1.5}
+select,input[type=text]{width:100%;background:#0d1220;color:#fff;border:1px solid #35415a;border-radius:12px;padding:13px;font:inherit}
+button{border:0;border-radius:12px;padding:13px 15px;font:700 14px system-ui;cursor:pointer;background:var(--accent);color:#fff}
+button.secondary{background:#252d40;border:1px solid #3a4660}button.ghost{background:transparent;border:1px solid #3a4660}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.buttons .wide{grid-column:1/-1}
+.preset{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.preset button{padding:9px 12px;font-size:12px}
+.note{border-left:3px solid var(--cyan);padding:10px 12px;background:#101d25;border-radius:8px;color:#c5d8e1;font-size:12px;line-height:1.55}
+#status{min-height:20px;color:var(--cyan);font-size:12px;margin-top:10px}
+#controls[hidden]{display:none}#tapHint{font-size:11px;color:#8e9ab2;margin-top:9px}
+.launch{width:100%;margin:16px 0 2px;background:linear-gradient(90deg,#6557df,#8b7cff);font-size:16px;padding:16px}
+footer{text-align:center;color:#68748c;font-size:11px;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand" id="tapLogo" aria-label="LIPPXX Precision. Toque três vezes para mostrar ou ocultar os controles.">LIPPXX / MOBILE LAB</div>
+    <div class="tag">PRECISION PANEL</div>
+  </div>
+  <h1>PRECISION<br><span style="color:var(--accent)">X / Y</span></h1>
+  <p class="sub">Seus perfis pessoais, salvos neste aparelho.</p>
+
+  <button class="launch" id="launchGame">▶ Abrir Free Fire</button>
+  <p class="hint">Abre o Free Fire normal instalado no aparelho. Se não abrir, confira se o jogo está instalado.</p>
+
+  <section class="panel" id="controls">
+    <div class="row"><strong>Perfil atual</strong><span class="tag">LOCAL</span></div>
+    <div style="margin-top:12px"><select id="profile">
+      <option value="Personalizado">Personalizado</option>
+      <option value="Suave">Suave</option>
+      <option value="Equilibrado">Equilibrado</option>
+      <option value="Firme">Firme</option>
+    </select></div>
+    <div class="axis">
+      <div class="row"><label for="x">Eixo X · Horizontal</label><output class="value" id="xv">50</output></div>
+      <input id="x" type="range" min="0" max="100" value="50">
+      <small>Valor de referência para anotar e comparar seus testes.</small>
+    </div>
+    <div class="axis">
+      <div class="row"><label for="y">Eixo Y · Vertical</label><output class="value" id="yv">50</output></div>
+      <input id="y" type="range" min="0" max="100" value="50">
+      <small>Valor de referência para anotar e comparar seus testes.</small>
+    </div>
+    <div class="row"><label for="notes">Anotação do teste</label></div>
+    <input id="notes" type="text" maxlength="100" placeholder="Ex.: teste no modo treinamento">
+    <div class="preset">
+      <button class="secondary" data-preset="Suave">Suave</button>
+      <button class="secondary" data-preset="Equilibrado">Equilibrado</button>
+      <button class="secondary" data-preset="Firme">Firme</button>
+    </div>
+    <div class="buttons">
+      <button id="save">Salvar perfil</button>
+      <button class="secondary" id="reset">Redefinir</button>
+      <button class="secondary wide" id="export">Exportar configuração (.json)</button>
+      <button class="ghost wide" id="install" hidden>Instalar / adicionar à tela inicial</button>
+    </div>
+    <div id="status" role="status" aria-live="polite"></div>
+  </section>
+
+  <p id="tapHint">Dica: toque 3 vezes no nome LIPPXX para ocultar ou mostrar os controles.</p>
+  <section class="panel">
+    <strong>Perfis salvos</strong>
+    <p class="hint">Os perfis ficam armazenados neste navegador. Exporte um arquivo para guardar uma cópia.</p>
+    <div id="saved" class="hint">Nenhum perfil salvo ainda.</div>
+  </section>
+  <div class="note"><strong>Nota técnica:</strong> o painel salva valores X/Y e abre o jogo instalado. Ele não injeta comandos, não cria uma sobreposição por cima do Free Fire e não altera a mira interna do jogo. O gesto de três toques funciona dentro deste aplicativo enquanto ele está aberto.</div>
+  <footer>LIPPXX PRECISION · versão 1.1.0</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const x=$('x'),y=$('y'),profile=$('profile'),notes=$('notes');
+const key='lippxx_precision_profiles_v1';
+let profiles=[];try{profiles=JSON.parse(localStorage.getItem(key)||'[]');}catch(e){profiles=[];}
+function sync(){$('xv').value=x.value;$('yv').value=y.value;}
+function msg(t){$('status').textContent=t;}
+function current(){return {name:profile.value,x:Number(x.value),y:Number(y.value),notes:notes.value.trim(),savedAt:new Date().toISOString()};}
+function render(){const el=$('saved');el.replaceChildren();if(!profiles.length){el.textContent='Nenhum perfil salvo ainda.';return;}
+profiles.forEach(p=>{const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #283247';
+const t=document.createElement('span');t.textContent=`${p.name} · X ${p.x} / Y ${p.y}`;
+const b=document.createElement('button');b.className='secondary';b.textContent='Carregar';b.onclick=()=>{profile.value=p.name;x.value=p.x;y.value=p.y;notes.value=p.notes||'';sync();msg('Perfil carregado.');};
+d.append(t,b);el.append(d);});}
+x.addEventListener('input',sync);y.addEventListener('input',sync);
+document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>{const n=b.dataset.preset;profile.value=n;const v={Suave:[42,40],Equilibrado:[50,50],Firme:[58,56]};[x.value,y.value]=v[n];sync();msg('Preset carregado para teste.');});
+$('save').onclick=()=>{const p=current();profiles=profiles.filter(q=>q.name!==p.name);profiles.unshift(p);localStorage.setItem(key,JSON.stringify(profiles));render();msg('Perfil salvo neste aparelho.');};
+$('reset').onclick=()=>{x.value=50;y.value=50;profile.value='Personalizado';notes.value='';sync();msg('Controles redefinidos.');};
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'LIPPXX Precision',version:'1.1.0',profile:current()},null,2)],{type:'application/json'});const a=document.createElement('a');const u=URL.createObjectURL(blob);a.href=u;a.download='lippxx-precision.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);msg('Configuração exportada.');};
+$('launchGame').onclick=()=>{location.href='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end';setTimeout(()=>msg('Se o Free Fire não abriu, confirme se a versão normal está instalada.'),1200);};
+let tapCount=0,tapTimer=null;
+$('tapLogo').addEventListener('click',()=>{tapCount++;clearTimeout(tapTimer);tapTimer=setTimeout(()=>{tapCount=0;},850);if(tapCount>=3){const c=$('controls');c.hidden=!c.hidden;tapCount=0;$('tapHint').textContent=c.hidden?'Controles ocultos. Toque 3 vezes no nome LIPPXX para mostrar novamente.':'Controles visíveis. Toque 3 vezes no nome LIPPXX para ocultar.';}});
+render();sync();
+let promptEvent;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;$('install').hidden=false;});
+$('install').onclick=async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;}else{msg('No Chrome: menu ⋮ → Adicionar à tela inicial ou Instalar aplicativo.');}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
